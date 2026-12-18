@@ -63,3 +63,11 @@ html{scroll-padding-top:75px;scroll-padding-bottom:68px}.wrap,.reading{width:88%
 .scene:before{background-size:cover;background-position:center bottom}
 @media(min-width:1600px){.scene{right:-200px}}
 @media(max-width:760px){.scene:before{background-position:center 32%}}
+
+/* v3.1 — affiliation identity, retain the personal brand. */
+.agent-affiliation{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin:24px 0 26px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink);font-size:15px;font-weight:600;line-height:1.55}
+.agent-affiliation img{width:158px;height:auto;flex:none}
+.footer-affiliation{display:flex;align-items:center;flex-wrap:wrap;gap:16px 22px;line-height:1.8}
+.footer-logo{display:inline-flex;flex:none;align-items:center;justify-content:center;width:152px;padding:9px 12px;background:var(--paper);border-radius:4px}
+.footer-logo img{width:100%;height:auto}
+@media(max-width:760px){.agent-affiliation{gap:10px 16px;margin:20px 0 22px;padding:14px 0}.agent-affiliation img{width:142px}.footer-affiliation{gap:12px;align-items:flex-start;flex-direction:column}.footer-logo{width:140px}}
