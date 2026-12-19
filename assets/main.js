@@ -66,12 +66,12 @@ if($('buyer')){
 ;(() => {
   const footer = document.querySelector('footer');
   if (!footer || !location.pathname.startsWith('/robertfindhome/')) return;
-  const key = 'robertfindhome.clarity.v1';
+  const key = 'robertfindhome.analytics.v2';
   let enabled = false;
   try { enabled = localStorage.getItem(key) === 'yes'; } catch {}
   const panel = document.createElement('aside');
   panel.style.cssText = 'padding:16px;background:#f5f3ee;color:#203543;font:15px/1.6 sans-serif;text-align:center';
-  panel.innerHTML = '<strong>網站使用分析</strong>　同意後，Microsoft Clarity 會使用 Cookie 並記錄點擊、捲動與頁面互動，供阿樹查看熱區與操作回放、改善網站。可隨時在頁尾變更選擇，拒絕不影響使用。<a style="color:inherit;text-decoration:underline" href="https://privacy.microsoft.com/zh-tw/privacystatement" target="_blank" rel="noopener">微軟隱私權聲明</a><br><button type="button">同意分析</button><button type="button">拒絕分析</button><span role="status"></span>';
+  panel.innerHTML = '<strong>網站使用分析</strong>　同意後，Google Analytics 會統計瀏覽頁面及 LINE、電話點擊，Microsoft Clarity 會使用 Cookie 並記錄點擊、捲動與頁面互動，供阿樹查看熱區與操作回放、改善網站。可隨時在頁尾變更選擇，拒絕不影響使用。<a style="color:inherit;text-decoration:underline" href="https://privacy.microsoft.com/zh-tw/privacystatement" target="_blank" rel="noopener">微軟隱私權聲明</a>　<a href="https://policies.google.com/privacy?hl=zh-TW" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Google 隱私權政策</a><br><button type="button">同意分析</button><button type="button">拒絕分析</button><span role="status"></span>';
   footer.before(panel);
   const [yes,no] = panel.querySelectorAll('button');
   const status = panel.querySelector('span');
@@ -80,6 +80,22 @@ if($('buyer')){
   yes.disabled = enabled;
   function start() {
     document.querySelectorAll('#calculator,#needs,#owner,form,textarea').forEach(el=>el.setAttribute('data-clarity-mask','true'));
+    const id = 'G-BK1WDH2QLL';
+    window.dataLayer = window.dataLayer || [];
+    function tag(){ window.dataLayer.push(arguments); }
+    tag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+    tag('js',new Date());
+    tag('config',id,{page_location:location.origin+location.pathname,page_referrer:'',allow_google_signals:false});
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id='+id;
+    document.head.appendChild(script);
+    document.addEventListener('click', e => {
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (link.protocol === 'tel:') tag('event','phone_click');
+      else if (['line.me','lin.ee'].includes(link.hostname)) tag('event','line_click');
+    });
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -98,6 +114,7 @@ if($('buyer')){
     try { localStorage.removeItem(key); } catch {}
     status.textContent = '已拒絕';
     if (enabled) {
+      window['ga-disable-G-BK1WDH2QLL'] = true;
       window.clarity('consentv2',{analytics_Storage:'denied',ad_Storage:'denied'});
       location.reload();
     }
